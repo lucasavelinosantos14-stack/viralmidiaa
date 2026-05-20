@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JR Barbearia — Cortes Masculinos Premium</title>
+  <meta name="description" content="JR Barbearia — Cortes masculinos premium, degradê, barba e muito mais. Ambiente climatizado, café e atendimento VIP. Agende agora pelo WhatsApp." />
+  <meta name="keywords" content="barbearia, corte masculino, degradê, barba, barbearia premium, JR Barbearia" />
+  <meta property="og:title" content="JR Barbearia — Estilo, Presença e Atitude" />
+  <meta property="og:description" content="Seu visual fala antes de você. Agende agora pelo WhatsApp." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✂️</text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Bebas+Neue&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#d4af37',
+            bronze: '#b8860b',
+            dark: '#0a0a0a',
+            graphite: '#1a1a1a',
+            ice: '#f5f5f5',
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            heading: ['Bebas Neue', 'cursive'],
+            body: ['Raleway', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --bronze: #b8860b;
+      --dark: #0a0a0a;
+      --graphite: #1a1a1a;
+      --ice: #f5f5f5;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--ice);
+      font-family: 'Raleway', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Loading Screen ── */
+    #loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--dark);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1.5rem;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      letter-spacing: .15em;
+      background: linear-gradient(135deg, var(--gold), var(--bronze));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .loader-bar { width: 200px; height: 2px; background: #333; border-radius: 9999px; overflow: hidden; }
+    .loader-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--bronze), var(--gold));
+      border-radius: 9999px;
+      animation: loadBar 1.8s ease forwards;
+    }
+    @keyframes loadBar { from { width: 0 } to { width: 100% } }
+
+    /* ── Scroll progress ── */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 2px; z-index: 1000;
+      background: linear-gradient(90deg, var(--bronze), var(--gold));
+      width: 0; transition: width .1s linear;
+    }
+
+    /* ── Navbar ── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      transition: background .4s ease, backdrop-filter .4s ease, box-shadow .4s ease;
+      padding: 1.2rem 2rem;
+    }
+    #navbar.scrolled {
+      background: rgba(10,10,10,.85);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 4px 40px rgba(212,175,55,.08);
+    }
+
+    /* ── Gold glow ── */
+    .gold-glow { text-shadow: 0 0 20px rgba(212,175,55,.6), 0 0 60px rgba(212,175,55,.2); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--bronze));
+      color: var(--dark);
+      font-family: 'Bebas Neue', cursive;
+      letter-spacing: .1em;
+      transition: all .3s ease;
+      position: relative; overflow: hidden;
+    }
+    .btn-gold::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.15), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,175,55,.4); }
+    .btn-gold:hover::after { opacity: 1; }
+
+    .btn-outline-gold {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Bebas Neue', cursive;
+      letter-spacing: .1em;
+      transition: all .3s ease;
+      background: transparent;
+    }
+    .btn-outline-gold:hover {
+      background: rgba(212,175,55,.1);
+      box-shadow: 0 0 20px rgba(212,175,55,.25);
+      transform: translateY(-2px);
+    }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 60% 40%, rgba(212,175,55,.07) 0%, transparent 60%),
+                  radial-gradient(ellipse at 10% 80%, rgba(184,134,11,.05) 0%, transparent 50%),
+                  var(--dark);
+      position: relative; overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(212,175,55,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,175,55,.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); pointer-events: none;
+    }
+    .orb1 { width: 600px; height: 600px; top: -200px; right: -100px; background: radial-gradient(circle, rgba(212,175,55,.08), transparent); }
+    .orb2 { width: 400px; height: 400px; bottom: -100px; left: -100px; background: radial-gradient(circle, rgba(184,134,11,.06), transparent); }
+
+    /* ── Glassmorphism ── */
+    .glass {
+      background: rgba(26,26,26,.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212,175,55,.12);
+    }
+    .glass-dark {
+      background: rgba(10,10,10,.7);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(212,175,55,.1);
+    }
+
+    /* ── Stat cards ── */
+    .stat-card {
+      border-left: 2px solid var(--gold);
+      padding: .5rem 1.2rem;
+      transition: all .3s ease;
+    }
+    .stat-card:hover { background: rgba(212,175,55,.05); }
+
+    /* ── Section title ── */
+    .section-title {
+      font-family: 'Bebas Neue', cursive;
+      letter-spacing: .08em;
+      background: linear-gradient(135deg, var(--ice), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .section-line {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--bronze), var(--gold));
+      margin: 0 auto;
+    }
+
+    /* ── Service cards ── */
+    .service-card {
+      background: linear-gradient(145deg, rgba(26,26,26,.9), rgba(15,15,15,.9));
+      border: 1px solid rgba(212,175,55,.1);
+      transition: all .4s ease;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212,175,55,.4);
+      box-shadow: 0 20px 60px rgba(0,0,0,.4), 0 0 30px rgba(212,175,55,.08);
+    }
+    .service-card:hover::before { opacity: 1; }
+
+    /* ── Gallery ── */
+    .gallery-item { position: relative; overflow: hidden; cursor: pointer; }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,.8), transparent);
+      opacity: 0; transition: opacity .4s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    /* ── Testimonial cards ── */
+    .testimonial-card {
+      background: linear-gradient(145deg, rgba(26,26,26,.95), rgba(18,18,18,.95));
+      border: 1px solid rgba(212,175,55,.1);
+      transition: all .4s ease;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute; top: -10px; left: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem; color: var(--gold); opacity: .3;
+      line-height: 1;
+    }
+    .testimonial-card:hover {
+      border-color: rgba(212,175,55,.3);
+      box-shadow: 0 20px 50px rgba(0,0,0,.3);
+      transform: translateY(-4px);
+    }
+
+    /* ── CTA ── */
+    #cta {
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(212,175,55,.1) 0%, transparent 60%),
+        linear-gradient(180deg, var(--dark) 0%, rgba(26,26,26,.3) 50%, var(--dark) 100%);
+      position: relative; overflow: hidden;
+    }
+    #cta::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(212,175,55,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,175,55,.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* ── Floating buttons ── */
+    .float-btn {
+      position: fixed; right: 1.5rem; z-index: 800;
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .3s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,.4);
+    }
+    .float-btn:hover { transform: scale(1.1); }
+    #float-wa  { bottom: 5.5rem; background: #25D366; }
+    #float-ig  { bottom: 1.5rem; background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+
+    /* ── Scroll reveal ── */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left  { opacity: 0; transform: translateX(-40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-left.visible  { opacity: 1; transform: none; }
+    .reveal-right { opacity: 0; transform: translateX(40px);  transition: opacity .7s ease, transform .7s ease; }
+    .reveal-right.visible { opacity: 1; transform: none; }
+
+    /* ── Scroll indicator ── */
+    .scroll-indicator {
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(8px); }
+    }
+
+    /* ── Mobile menu ── */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+
+    /* ── Map placeholder ── */
+    .map-placeholder {
+      background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+      border: 1px solid rgba(212,175,55,.15);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── Gold divider ── */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: .3;
+    }
+
+    /* ── About feature icons ── */
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(212,175,55,.15), rgba(184,134,11,.08));
+      border: 1px solid rgba(212,175,55,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+      transition: all .3s ease;
+    }
+    .feature-icon:hover {
+      background: linear-gradient(135deg, rgba(212,175,55,.25), rgba(184,134,11,.15));
+      box-shadow: 0 0 20px rgba(212,175,55,.2);
+    }
+
+    /* ── Subtle noise texture ── */
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9998;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: .4;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════
+     LOADER
+══════════════════════════════════════ -->
+<div id="loader">
+  <div class="loader-logo">JR Barbearia</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <p style="font-family:'Raleway',sans-serif; font-size:.75rem; letter-spacing:.3em; color:#555; text-transform:uppercase;">Carregando experiência premium…</p>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCROLL PROGRESS
+══════════════════════════════════════ -->
+<div id="progress-bar"></div>
+
+<!-- ══════════════════════════════════════
+     FLOATING BUTTONS
+══════════════════════════════════════ -->
+<a id="float-wa" class="float-btn" href="https://wa.me/556184461080?text=Olá! Gostaria de agendar um horário na JR Barbearia." target="_blank" title="WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.122 1.532 5.855L.057 23.492a.5.5 0 00.609.61l5.71-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.9a9.897 9.897 0 01-5.031-1.371l-.361-.214-3.738.97.997-3.647-.234-.374A9.861 9.861 0 012.1 12C2.1 6.533 6.533 2.1 12 2.1S21.9 6.533 21.9 12 17.467 21.9 12 21.9z"/></svg>
+</a>
+<a id="float-ig" class="float-btn" href="https://www.instagram.com/jr_barbearia323?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" title="Instagram">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+</a>
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#hero" class="flex items-center gap-3 group">
+      <div style="font-family:'Bebas Neue',cursive; font-size:1.6rem; letter-spacing:.12em; background:linear-gradient(135deg,#d4af37,#b8860b); -webkit-background-clip:text; -webkit-text-fill-color:transparent; transition:all .3s;">JR Barbearia</div>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden md:flex items-center gap-8 text-sm font-body font-semibold tracking-widest uppercase">
+      <li><a href="#sobre" class="text-gray-400 hover:text-gold transition-colors duration-300" style="--gold:#d4af37">Sobre</a></li>
+      <li><a href="#servicos" class="text-gray-400 hover:text-gold transition-colors duration-300">Serviços</a></li>
+      <li><a href="#galeria" class="text-gray-400 hover:text-gold transition-colors duration-300">Galeria</a></li>
+      <li><a href="#depoimentos" class="text-gray-400 hover:text-gold transition-colors duration-300">Avaliações</a></li>
+      <li><a href="#contato" class="text-gray-400 hover:text-gold transition-colors duration-300">Contato</a></li>
+    </ul>
+
+    <!-- Right actions -->
+    <div class="hidden md:flex items-center gap-4">
+      <!-- Instagram icon -->
+      <a href="https://www.instagram.com/jr_barbearia323?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="text-gray-400 hover:text-gold transition-colors duration-300" title="Instagram @jr_barbearia323">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+      <a href="https://wa.me/556184461080?text=Olá! Gostaria de agendar um horário na JR Barbearia." target="_blank" class="btn-gold px-5 py-2 rounded text-sm">Agendar Agora</a>
+    </div>
+
+    <!-- Hamburger -->
+    <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
+      <span class="block w-6 h-0.5 bg-gold transition-all duration-300" style="background:#d4af37"></span>
+      <span class="block w-6 h-0.5 bg-gold transition-all duration-300" style="background:#d4af37"></span>
+      <span class="block w-6 h-0.5 bg-gold transition-all duration-300" style="background:#d4af37"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="flex-col gap-4 pt-6 pb-4 px-4 md:hidden" style="background:rgba(10,10,10,.97); border-top:1px solid rgba(212,175,55,.1); margin-top:.8rem;">
+    <a href="#sobre"       onclick="closeMobile()" class="block py-2 text-sm tracking-widest uppercase text-gray-300 hover:text-gold transition-colors" style="--gold:#d4af37">Sobre</a>
+    <a href="#servicos"    onclick="closeMobile()" class="block py-2 text-sm tracking-widest uppercase text-gray-300 hover:text-gold transition-colors">Serviços</a>
+    <a href="#galeria"     onclick="closeMobile()" class="block py-2 text-sm tracking-widest uppercase text-gray-300 hover:text-gold transition-colors">Galeria</a>
+    <a href="#depoimentos" onclick="closeMobile()" class="block py-2 text-sm tracking-widest uppercase text-gray-300 hover:text-gold transition-colors">Avaliações</a>
+    <a href="#contato"     onclick="closeMobile()" class="block py-2 text-sm tracking-widest uppercase text-gray-300 hover:text-gold transition-colors">Contato</a>
+    <a href="https://www.instagram.com/jr_barbearia323?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="block py-2 text-sm tracking-widest uppercase text-gray-300 hover:text-gold transition-colors">Instagram</a>
+    <a href="https://wa.me/556184461080?text=Olá! Gostaria de agendar um horário na JR Barbearia." target="_blank" class="btn-gold block text-center py-3 rounded mt-2 text-sm">Agendar Agora</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section id="hero" class="relative flex items-center justify-center min-h-screen px-6">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+
+  <!-- Decorative lines -->
+  <div style="position:absolute;top:0;left:50%;width:1px;height:100%;background:linear-gradient(180deg,transparent,rgba(212,175,55,.08),transparent);transform:translateX(-50%);pointer-events:none;"></div>
+
+  <div class="relative z-10 text-center max-w-4xl mx-auto pt-24">
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-8 reveal" style="border:1px solid rgba(212,175,55,.25); background:rgba(212,175,55,.06);">
+      <span style="width:6px;height:6px;border-radius:50%;background:#d4af37;box-shadow:0 0 8px #d4af37;display:inline-block;"></span>
+      <span class="text-xs tracking-widest uppercase font-body" style="color:#d4af37;">Barbearia Premium · Desde 2019</span>
+    </div>
+
+    <!-- Main title -->
+    <h1 class="reveal font-heading text-center leading-none mb-6" style="font-size:clamp(3rem,10vw,7.5rem); letter-spacing:.04em;">
+      <span class="block" style="background:linear-gradient(135deg,#f5f5f5,#d4d4d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Seu visual fala</span>
+      <span class="block gold-glow" style="background:linear-gradient(135deg,#d4af37,#b8860b,#d4af37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:shimmer 4s ease infinite;">antes de você.</span>
+    </h1>
+
+    <style>@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}</style>
+
+    <!-- Subtitle -->
+    <p class="reveal font-body text-gray-400 mb-10 max-w-xl mx-auto leading-relaxed" style="font-size:clamp(.95rem,2vw,1.1rem); font-weight:300; transition-delay:.15s;">
+      Na JR Barbearia, cada detalhe é pensado para homens que valorizam<br class="hidden sm:block"> <span style="color:#d4af37;">presença</span>, <span style="color:#d4af37;">estilo</span> e <span style="color:#d4af37;">personalidade</span>.
+    </p>
+
+    <!-- Buttons -->
+    <div class="reveal flex flex-col sm:flex-row gap-4 justify-center mb-16" style="transition-delay:.25s;">
+      <a href="https://wa.me/556184461080?text=Olá! Gostaria de agendar um horário na JR Barbearia." target="_blank" class="btn-gold px-8 py-4 rounded-lg text-lg inline-flex items-center justify-center gap-3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.122 1.532 5.855L.057 23.492a.5.5 0 00.609.61l5.71-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.9a9.897 9.897 0 01-5.031-1.371l-.361-.214-3.738.97.997-3.647-.234-.374A9.861 9.861 0 012.1 12C2.1 6.533 6.533 2.1 12 2.1S21.9 6.533 21.9 12 17.467 21.9 12 21.9z"/></svg>
+        Agendar Horário
+      </a>
+      <a href="https://www.instagram.com/jr_barbearia323?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-outline-gold px-8 py-4 rounded-lg text-lg inline-flex items-center justify-center gap-3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Ver Instagram
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="reveal flex flex-wrap justify-center gap-6 sm:gap-10" style="transition-delay:.35s;">
+      <div class="stat-card text-left">
+        <div style="font-family:'Bebas Neue',cursive; font-size:1.8rem; color:#d4af37; letter-spacing:.05em; line-height:1;">+5</div>
+        <div class="text-xs text-gray-400 tracking-widest uppercase font-body">Anos de Experiência</div>
+      </div>
+      <div class="stat-card text-left">
+        <div style="font-family:'Bebas Neue',cursive; font-size:1.8rem; color:#d4af37; letter-spacing:.05em; line-height:1;">+3K</div>
+        <div class="text-xs text-gray-400 tracking-widest uppercase font-body">Clientes Atendidos</div>
+      </div>
+      <div class="stat-card text-left">
+        <div style="font-family:'Bebas Neue',cursive; font-size:1.8rem; color:#d4af37; letter-spacing:.05em; line-height:1;">VIP</div>
+        <div class="text-xs text-gray-400 tracking-widest uppercase font-body">Atendimento</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
+    <span class="text-xs tracking-widest uppercase font-body text-gray-400">Scroll</span>
+    <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="#d4af37" stroke-width="1.5"><rect x="1" y="1" width="14" height="22" rx="7"/><circle cx="8" cy="7" r="2" fill="#d4af37" style="animation:scrollDot 2s ease infinite"><animate attributeName="cy" values="7;15;7" dur="2s" repeatCount="indefinite"/></circle></svg>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ══════════════════════════════════════
+     SOBRE
+══════════════════════════════════════ -->
+<section id="sobre" class="py-24 px-6" style="background:linear-gradient(180deg,var(--dark) 0%,rgba(26,26,26,.4) 50%,var(--dark) 100%);">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="text-xs tracking-widest uppercase font-body mb-3" style="color:#d4af37;">Nossa História</p>
+      <h2 class="section-title text-5xl md:text-6xl mb-4">Sobre a JR Barbearia</h2>
+      <div class="section-line mb-6"></div>
+      <p class="font-body text-gray-400 max-w-2xl mx-auto leading-relaxed">Nascemos da paixão por transformar o momento do corte em uma experiência completa. Aqui, cada visita é um ritual de cuidado e estilo.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal-left">
+        <h3 class="font-display text-3xl mb-6" style="color:#d4af37;">Onde o estilo encontra o cuidado</h3>
+        <p class="font-body text-gray-400 leading-relaxed mb-6">A <span style="color:#f5f5f5; font-weight:600;">JR Barbearia</span> foi fundada com uma missão clara: elevar o padrão do atendimento masculino. Com mais de 5 anos de mercado, nos tornamos referência em cortes premium, degradê e barba na região.</p>
+        <p class="font-body text-gray-400 leading-relaxed">Nosso ambiente foi projetado para oferecer conforto e sofisticação — climatizado, com boa música e uma atmosfera que convida você a relaxar enquanto a arte acontece.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 reveal-right">
+        <!-- Feature cards -->
+        <div class="glass p-5 rounded-2xl hover:border-gold transition-all duration-300 group" style="--gold:rgba(212,175,55,.3);">
+          <div class="feature-icon mb-4">❄️</div>
+          <h4 class="font-heading text-lg tracking-wider mb-1" style="color:#f5f5f5;">Ambiente Climatizado</h4>
+          <p class="text-xs text-gray-500 font-body leading-relaxed">Conforto total em qualquer estação do ano</p>
+        </div>
+        <div class="glass p-5 rounded-2xl hover:border-gold transition-all duration-300" style="--gold:rgba(212,175,55,.3);">
+          <div class="feature-icon mb-4">☕</div>
+          <h4 class="font-heading text-lg tracking-wider mb-1" style="color:#f5f5f5;">Café de Cortesia</h4>
+          <p class="text-xs text-gray-500 font-body leading-relaxed">Café, cerveja e whisky para nossos clientes</p>
+        </div>
+        <div class="glass p-5 rounded-2xl hover:border-gold transition-all duration-300">
+          <div class="feature-icon mb-4">✂️</div>
+          <h4 class="font-heading text-lg tracking-wider mb-1" style="color:#f5f5f5;">Profissionais Especializados</h4>
+          <p class="text-xs text-gray-500 font-body leading-relaxed">Barbeiros treinados e apaixonados pelo ofício</p>
+        </div>
+        <div class="glass p-5 rounded-2xl hover:border-gold transition-all duration-300">
+          <div class="feature-icon mb-4">👑</div>
+          <h4 class="font-heading text-lg tracking-wider mb-1" style="color:#f5f5f5;">Atendimento VIP</h4>
+          <p class="text-xs text-gray-500 font-body leading-relaxed">Experiência personalizada do início ao fim</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ══════════════════════════════════════
+     SERVIÇOS
+══════════════════════════════════════ -->
+<section id="servicos" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="text-xs tracking-widest uppercase font-body mb-3" style="color:#d4af37;">O que oferecemos</p>
+      <h2 class="section-title text-5xl md:text-6xl mb-4">Serviços Premium</h2>
+      <div class="section-line mb-6"></div>
+      <p class="font-body text-gray-400 max-w-xl mx-auto">Cada serviço é executado com precisão, técnica e o máximo cuidado com o seu visual.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Service: Corte Tradicional -->
+      <div class="service-card p-7 rounded-2xl reveal" style="transition-delay:.05s;">
+        <div class="text-4xl mb-4">✂️</div>
+        <div class="flex items-start justify-between mb-3">
+          <h3 class="font-heading text-2xl tracking-wider" style="color:#f5f5f5;">Corte Tradicional</h3>
+          <span style="font-family:'Bebas Neue',cursive; font-size:1.4rem; color:#d4af37; letter-spacing:.05em;">R$50</span>
+        </div>
+        <p class="text-sm text-gray-500 font-body leading-relaxed mb-6">Corte clássico com acabamento impecável. Para o homem que preza pelo estilo atemporal.</p>
+        <a href="https://wa.me/556184461080?text=Olá! Gostaria de agendar um Corte Tradicional." target="_blank" class="btn-outline-gold w-full py-2.5 rounded-lg text-sm text-center block">Agendar</a>
+      </div>
+
+      <!-- Service: Degradê Premium -->
+      <div class="service-card p-7 rounded-2xl reveal" style="transition-delay:.1s;">
+        <div class="text-4xl mb-4">💈</div>
+        <div class="flex items-start justify-between mb-3">
+          <h3 class="font-heading text-2xl tracking-wider" style="color:#f5f5f5;">Degradê Premium</h3>
+          <span style="font-family:'Bebas Neue',cursive; font-size:1.4rem; color:#d4af37; letter-spacing:.05em;">R$60</span>
+        </div>
+        <p class="text-sm text-gray-500 font-body leading-relaxed mb-6">Transição perfeita e precisa. Técnica avançada para um visual moderno e arrojado.</p>
+        <a href="https://wa.me/5561984461080?text=Olá! Gostaria de agendar um Degradê Premium." target="_blank" class="btn-gold w-full py-2.5 rounded-lg text-sm text-center block">Agendar</a>
+      </div>
+
+      <!-- Service: Barba Completa -->
+      <div class="service-card p-7 rounded-2xl reveal" style="transition-delay:.15s;">
+        <div class="text-4xl mb-4">🪒</div>
+        <div class="flex items-start justify-between mb-3">
+          <h3 class="font-heading text-2xl tracking-wider" style="color:#f5f5f5;">Barba Completa</h3>
+          <span style="font-family:'Bebas Neue',cursive; font-size:1.4rem; color:#d4af37; letter-spacing:.05em;">R$40</span>
+        </div>
+        <p class="text-sm text-gray-500 font-body leading-relaxed mb-6">Modelagem, hidratação e acabamento refinado. Sua barba no próximo nível.</p>
+        <a href="https://wa.me/5561984461080?text=Olá! Gostaria de agendar uma Barba Completa." target="_blank" class="btn-outline-gold w-full py-2.5 rounded-lg text-sm text-center block">Agendar</a>
+      </div>
+
+      <!-- Service: Pigmentação -->
+      <div class="service-card p-7 rounded-2xl reveal" style="transition-delay:.2s;">
+        <div class="text-4xl mb-4">🎨</div>
+        <div class="flex items-start justify-between mb-3">
+          <h3 class="font-heading text-2xl tracking-wider" style="color:#f5f5f5;">Pigmentação</h3>
+          <span style="font-family:'Bebas Neue',cursive; font-size:1.4rem; color:#d4af37; letter-spacing:.05em;">R$35</span>
+        </div>
+        <p class="text-sm text-gray-500 font-body leading-relaxed mb-6">Disfarce de falhas e uniformização da cor. Resultado natural e duradouro.</p>
+        <a href="https://wa.me/5561984461080?text=Olá! Gostaria de agendar uma Pigmentação." target="_blank" class="btn-outline-gold w-full py-2.5 rounded-lg text-sm text-center block">Agendar</a>
+      </div>
+
+      <!-- Service: Sobrancelha -->
+      <div class="service-card p-7 rounded-2xl reveal" style="transition-delay:.25s;">
+        <div class="text-4xl mb-4">👁️</div>
+        <div class="flex items-start justify-between mb-3">
+          <h3 class="font-heading text-2xl tracking-wider" style="color:#f5f5f5;">Sobrancelha</h3>
+          <span style="font-family:'Bebas Neue',cursive; font-size:1.4rem; color:#d4af37; letter-spacing:.05em;">R$15</span>
+        </div>
+        <p class="text-sm text-gray-500 font-body leading-relaxed mb-6">Design e acabamento que valoriza o olhar e harmoniza o rosto masculino.</p>
+        <a href="https://wa.me/556198446-1080?text=Olá! Gostaria de agendar Sobrancelha." target="_blank" class="btn-outline-gold w-full py-2.5 rounded-lg text-sm text-center block">Agendar</a>
+      </div>
+
+      <!-- Service: Combo Completo -->
+      <div class="service-card p-7 rounded-2xl reveal" style="transition-delay:.3s; border-color:rgba(212,175,55,.25); background:linear-gradient(145deg,rgba(30,25,10,.9),rgba(20,17,5,.9));">
+        <div class="text-4xl mb-4">⭐</div>
+        <div class="flex items-start justify-between mb-3">
+          <h3 class="font-heading text-2xl tracking-wider" style="color:#d4af37;">Combo Completo</h3>
+          <span style="font-family:'Bebas Neue',cursive; font-size:1.4rem; color:#d4af37; letter-spacing:.05em;">R$90</span>
+        </div>
+        <p class="text-sm text-gray-400 font-body leading-relaxed mb-6">Corte + Barba + Sobrancelha. A experiência JR completa, do jeito que você merece.</p>
+        <a href="https://wa.me/5561984461080?text=Olá! Gostaria de agendar o Combo Completo." target="_blank" class="btn-gold w-full py-2.5 rounded-lg text-sm text-center block">Agendar</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ══════════════════════════════════════
+     GALERIA
+══════════════════════════════════════ -->
+<section id="galeria" class="py-24 px-6" style="background:linear-gradient(180deg,var(--dark),rgba(26,26,26,.3),var(--dark));">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="text-xs tracking-widest uppercase font-body mb-3" style="color:#d4af37;">Nosso Trabalho</p>
+      <h2 class="section-title text-5xl md:text-6xl mb-4">Galeria</h2>
+      <div class="section-line mb-6"></div>
+      <p class="font-body text-gray-400 max-w-xl mx-auto">Cada corte é uma obra. Cada cliente, um estilo único.</p>
+    </div>
+
+    <!-- Gallery grid — using actual uploaded images by filename -->
+    <!-- NOTE: Place the image files alongside index.html with these exact names -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 mb-12 reveal">
+
+      <!-- Estilo lifestyle -->
+      <div class="gallery-item rounded-2xl overflow-hidden" style="aspect-ratio:1/1; background:#111;">
+        <img src="Captura_de_tela_2026-05-20_122151.png" alt="Estilo masculino premium" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;" loading="lazy" />
+        <div class="gallery-overlay">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white" opacity=".9"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </div>
+      </div>
+
+      <!-- Tranças com design -->
+      <div class="gallery-item rounded-2xl overflow-hidden" style="aspect-ratio:1/1; background:#111;">
+        <img src="Captura_de_tela_2026-05-20_114101.png" alt="Tranças com design geométrico" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;" loading="lazy" />
+        <div class="gallery-overlay">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white" opacity=".9"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </div>
+      </div>
+
+      <!-- Corte afro com design -->
+      <div class="gallery-item rounded-2xl overflow-hidden" style="aspect-ratio:1/1; background:#111;">
+        <img src="Captura_de_tela_2026-05-20_113925.png" alt="Corte afro com risco lateral" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;" loading="lazy" />
+        <div class="gallery-overlay">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white" opacity=".9"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </div>
+      </div>
+
+      <!-- Corte 1 -->
+      <div class="gallery-item rounded-2xl overflow-hidden" style="aspect-ratio:1/1; background:#111;">
+        <img src="Captura_de_tela_2026-05-20_113944.png" alt="Degradê temple fade" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;" loading="lazy" />
+        <div class="gallery-overlay">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white" opacity=".9"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </div>
+      </div>
+
+      <!-- Corte 2 -->
+      <div class="gallery-item rounded-2xl overflow-hidden" style="aspect-ratio:1/1; background:#111;">
+        <img src="Captura_de_tela_2026-05-20_114002.png" alt="Degradê skin fade com barba" style="width:100%;height:100%;object-fit:cover;object-position:center 35%;" loading="lazy" />
+        <div class="gallery-overlay">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white" opacity=".9"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </div>
+      </div>
+
+      <!-- Equipe / momentos na barbearia -->
+      <div class="gallery-item rounded-2xl overflow-hidden" style="aspect-ratio:1/1; background:#111;">
+        <img src="Captura_de_tela_2026-05-20_114036.png" alt="Momentos na JR Barbearia" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;" loading="lazy" />
+        <div class="gallery-overlay">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white" opacity=".9"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </div>
+      </div>
+
+      <!-- The 7th image (pai e filho) — spans 2 cols on md -->
+      <div class="gallery-item rounded-2xl overflow-hidden md:col-span-3" style="height:280px; background:#111;">
+        <img src="Captura_de_tela_2026-05-20_114018.png" alt="Pai e filho — cortes combinados" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;" loading="lazy" />
+        <div class="gallery-overlay">
+          <div class="text-center">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="white" opacity=".9" class="mx-auto mb-2"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            <p class="font-heading text-lg tracking-wider text-white" style="text-shadow:0 2px 10px rgba(0,0,0,.8);">@jr_barbearia323</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center reveal">
+      <a href="https://www.instagram.com/jr_barbearia323?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-gold px-10 py-4 rounded-xl text-lg inline-flex items-center gap-3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Seguir no Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ══════════════════════════════════════
+     DEPOIMENTOS
+══════════════════════════════════════ -->
+<section id="depoimentos" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="text-xs tracking-widest uppercase font-body mb-3" style="color:#d4af37;">O que dizem sobre nós</p>
+      <h2 class="section-title text-5xl md:text-6xl mb-4">Avaliações</h2>
+      <div class="section-line mb-6"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Review 1 -->
+      <div class="testimonial-card p-8 rounded-2xl reveal" style="transition-delay:.05s;">
+        <div class="flex gap-1 mb-4 mt-6">
+          <span style="color:#d4af37; font-size:1.1rem;">★★★★★</span>
+        </div>
+        <p class="font-body text-gray-300 leading-relaxed mb-6 text-sm">"Melhor barbearia que já fui na minha vida. Ambiente sofisticado, atendimento impecável e meu corte ficou exatamente como eu queria. O degradê ficou perfeito, transição suave demais. Já virei cliente fiel!"</p>
+        <div class="flex items-center gap-3 pt-4" style="border-top:1px solid rgba(212,175,55,.1);">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#d4af37,#b8860b);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:1.1rem;color:#0a0a0a;">M</div>
+          <div>
+            <div class="font-heading text-base tracking-wider" style="color:#f5f5f5;">Marcos Oliveira</div>
+            <div class="text-xs text-gray-500 font-body">Cliente desde 2021</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="testimonial-card p-8 rounded-2xl reveal" style="transition-delay:.12s;">
+        <div class="flex gap-1 mb-4 mt-6">
+          <span style="color:#d4af37; font-size:1.1rem;">★★★★★</span>
+        </div>
+        <p class="font-body text-gray-300 leading-relaxed mb-6 text-sm">"Esse lugar é outro nível. Você chega, toma um café ou uma cerveja gelada, e sai completamente transformado. Os caras são especialistas mesmo. Barba modelada com uma precisão que nunca tinha visto. Recomendo demais!"</p>
+        <div class="flex items-center gap-3 pt-4" style="border-top:1px solid rgba(212,175,55,.1);">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#d4af37,#b8860b);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:1.1rem;color:#0a0a0a;">R</div>
+          <div>
+            <div class="font-heading text-base tracking-wider" style="color:#f5f5f5;">Rafael Santos</div>
+            <div class="text-xs text-gray-500 font-body">Cliente desde 2022</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="testimonial-card p-8 rounded-2xl reveal" style="transition-delay:.2s;">
+        <div class="flex gap-1 mb-4 mt-6">
+          <span style="color:#d4af37; font-size:1.1rem;">★★★★★</span>
+        </div>
+        <p class="font-body text-gray-300 leading-relaxed mb-6 text-sm">"Sem dúvidas a melhor barbearia da região. Fui pela primeira vez indicado por um amigo e nunca mais fui em outro lugar. O combo completo vale cada centavo. Saí de lá me sentindo outra pessoa. Ambiente top, música boa e atendimento VIP!"</p>
+        <div class="flex items-center gap-3 pt-4" style="border-top:1px solid rgba(212,175,55,.1);">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#d4af37,#b8860b);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:1.1rem;color:#0a0a0a;">L</div>
+          <div>
+            <div class="font-heading text-base tracking-wider" style="color:#f5f5f5;">Lucas Ferreira</div>
+            <div class="text-xs text-gray-500 font-body">Cliente desde 2020</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ══════════════════════════════════════
+     CTA FINAL
+══════════════════════════════════════ -->
+<section id="cta" class="py-32 px-6 relative">
+  <div class="relative z-10 max-w-3xl mx-auto text-center">
+    <p class="text-xs tracking-widest uppercase font-body mb-4 reveal" style="color:#d4af37;">Pronto para a transformação?</p>
+    <h2 class="reveal font-heading leading-none mb-6" style="font-size:clamp(2.8rem,9vw,6rem); letter-spacing:.05em; transition-delay:.1s;">
+      <span style="background:linear-gradient(135deg,#f5f5f5,#ccc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Seu próximo nível</span><br>
+      <span class="gold-glow" style="background:linear-gradient(135deg,#d4af37,#b8860b,#d4af37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">começa no espelho.</span>
+    </h2>
+    <p class="reveal font-body text-gray-400 mb-10 max-w-xl mx-auto leading-relaxed" style="transition-delay:.2s;">Agende agora e descubra o que é ser atendido com qualidade premium. O seu visual nunca mais será o mesmo.</p>
+    <div class="reveal flex flex-col sm:flex-row gap-4 justify-center" style="transition-delay:.3s;">
+      <a href="https://wa.me/5561984461080?text=Olá! Gostaria de agendar um horário na JR Barbearia." target="_blank" class="btn-gold px-10 py-5 rounded-xl text-xl inline-flex items-center justify-center gap-3 shadow-2xl">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.122 1.532 5.855L.057 23.492a.5.5 0 00.609.61l5.71-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.9a9.897 9.897 0 01-5.031-1.371l-.361-.214-3.738.97.997-3.647-.234-.374A9.861 9.861 0 012.1 12C2.1 6.533 6.533 2.1 12 2.1S21.9 6.533 21.9 12 17.467 21.9 12 21.9z"/></svg>
+        Agendar via WhatsApp
+      </a>
+      <a href="https://www.instagram.com/jr_barbearia323?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-outline-gold px-10 py-5 rounded-xl text-xl inline-flex items-center justify-center gap-3">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Ver Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ══════════════════════════════════════
+     CONTATO
+══════════════════════════════════════ -->
+<section id="contato" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="text-xs tracking-widest uppercase font-body mb-3" style="color:#d4af37;">Venha nos visitar</p>
+      <h2 class="section-title text-5xl md:text-6xl mb-4">Contato</h2>
+      <div class="section-line mb-6"></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-10">
+      <!-- Info -->
+      <div class="reveal-left space-y-6">
+        <div class="glass p-6 rounded-2xl flex items-start gap-4">
+          <div class="feature-icon flex-shrink-0">📍</div>
+          <div>
+            <h4 class="font-heading text-lg tracking-wider mb-1" style="color:#d4af37;">Endereço</h4>
+            <p class="font-body text-gray-400 text-sm leading-relaxed">Rua das Palmeiras, 323 — Centro<br>Brasília, DF — Brasil</p>
+          </div>
+        </div>
+        <div class="glass p-6 rounded-2xl flex items-start gap-4">
+          <div class="feature-icon flex-shrink-0">📱</div>
+          <div>
+            <h4 class="font-heading text-lg tracking-wider mb-1" style="color:#d4af37;">WhatsApp / Telefone</h4>
+            <a href="https://wa.me/5561984461080" target="_blank" class="font-body text-gray-300 text-sm hover:text-gold transition-colors">(61)9 84461080</a>
+          </div>
+        </div>
+        <div class="glass p-6 rounded-2xl flex items-start gap-4">
+          <div class="feature-icon flex-shrink-0">🕐</div>
+          <div>
+            <h4 class="font-heading text-lg tracking-wider mb-1" style="color:#d4af37;">Horário de Funcionamento</h4>
+            <p class="font-body text-gray-400 text-sm">Segunda a Sábado — <span style="color:#f5f5f5;">09h às 20h</span></p>
+            <p class="font-body text-gray-500 text-xs mt-1">Domingo: fechado</p>
+          </div>
+        </div>
+        <div class="glass p-6 rounded-2xl flex items-start gap-4">
+          <div class="feature-icon flex-shrink-0">📸</div>
+          <div>
+            <h4 class="font-heading text-lg tracking-wider mb-1" style="color:#d4af37;">Instagram</h4>
+            <a href="https://www.instagram.com/jr_barbearia323?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="font-body text-gray-300 text-sm hover:text-gold transition-colors">@jr_barbearia323</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map placeholder -->
+      <div class="reveal-right map-placeholder rounded-2xl min-h-80 relative overflow-hidden">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,175,55,.04),transparent);"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 text-center p-8">
+          <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(184,134,11,.1));border:1px solid rgba(212,175,55,.25);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">📍</div>
+          <h4 class="font-heading text-2xl tracking-wider" style="color:#d4af37;">JR Barbearia</h4>
+          <p class="font-body text-gray-500 text-sm">Rua das Palmeiras, 323 — Brasília, DF</p>
+          <a href="https://maps.google.com/?q=JR+Barbearia+Brasília" target="_blank" class="btn-outline-gold px-6 py-2.5 rounded-lg text-sm mt-2">Abrir no Google Maps</a>
+          <!-- Decorative grid -->
+          <div style="position:absolute;inset:0;opacity:.08;background-image:linear-gradient(rgba(212,175,55,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.5) 1px,transparent 1px);background-size:30px 30px;pointer-events:none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer style="background:#050505; border-top:1px solid rgba(212,175,55,.08);">
+  <div class="max-w-6xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-3 gap-10 mb-12">
+      <!-- Brand -->
+      <div>
+        <div style="font-family:'Bebas Neue',cursive; font-size:2rem; letter-spacing:.12em; background:linear-gradient(135deg,#d4af37,#b8860b); -webkit-background-clip:text; -webkit-text-fill-color:transparent;" class="mb-2">JR Barbearia</div>
+        <p class="text-xs tracking-widest uppercase font-body text-gray-500 mb-5">Cortes Masculinos Premium</p>
+        <p class="font-body text-gray-500 text-sm leading-relaxed">Estilo, presença e atitude. Cada detalhe pensado para homens que se importam com sua imagem.</p>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h5 class="font-heading text-lg tracking-widest mb-6" style="color:#d4af37;">Navegação</h5>
+        <ul class="space-y-3 font-body text-sm text-gray-500">
+          <li><a href="#sobre"       class="hover:text-gold transition-colors">Sobre</a></li>
+          <li><a href="#servicos"    class="hover:text-gold transition-colors">Serviços</a></li>
+          <li><a href="#galeria"     class="hover:text-gold transition-colors">Galeria</a></li>
+          <li><a href="#depoimentos" class="hover:text-gold transition-colors">Avaliações</a></li>
+          <li><a href="#contato"     class="hover:text-gold transition-colors">Contato</a></li>
+        </ul>
+      </div>
+
+      <!-- Social & Hours -->
+      <div>
+        <h5 class="font-heading text-lg tracking-widest mb-6" style="color:#d4af37;">Redes Sociais</h5>
+        <div class="flex gap-4 mb-8">
+          <a href="https://www.instagram.com/jr_barbearia323?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-gold transition-all duration-300 hover:border-gold-300" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="https://wa.me/5561984461080" target="_blank" class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-green-400 transition-all duration-300" aria-label="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.122 1.532 5.855L.057 23.492a.5.5 0 00.609.61l5.71-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.9a9.897 9.897 0 01-5.031-1.371l-.361-.214-3.738.97.997-3.647-.234-.374A9.861 9.861 0 012.1 12C2.1 6.533 6.533 2.1 12 2.1S21.9 6.533 21.9 12 17.467 21.9 12 21.9z"/></svg>
+          </a>
+        </div>
+        <p class="font-body text-xs text-gray-600 leading-relaxed">Seg–Sáb: 09h às 20h<br>Domingo: Fechado</p>
+      </div>
+    </div>
+
+    <div class="gold-divider mb-8"></div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-body text-xs text-gray-600 tracking-widest uppercase">© 2024 JR Barbearia — Todos os direitos reservados</p>
+      <p class="font-body text-xs italic" style="color:#d4af37; opacity:.7;">"JR Barbearia — estilo, presença e atitude."</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+  // ── Loader ──────────────────────────────
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 2000);
+  });
+
+  // ── Navbar scroll ────────────────────────
+  const navbar = document.getElementById('navbar');
+  const progressBar = document.getElementById('progress-bar');
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = Math.min((scrolled / docHeight) * 100, 100);
+    progressBar.style.width = pct + '%';
+
+    if (scrolled > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // ── Mobile menu ──────────────────────────
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+  }
+
+  // ── Scroll reveal ────────────────────────
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Smooth scroll ────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ── Navbar hover color ───────────────────
+  document.querySelectorAll('#navbar a:not(.btn-gold)').forEach(link => {
+    link.addEventListener('mouseenter', function() {
+      this.style.color = '#d4af37';
+    });
+    link.addEventListener('mouseleave', function() {
+      if (!this.classList.contains('active')) {
+        this.style.color = '';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
